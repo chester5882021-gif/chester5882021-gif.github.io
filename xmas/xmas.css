@@ -1,0 +1,46 @@
+/* ─────────────────────────────────────────────
+   聖誕點綴層（2026-12 季節限定）
+   原版名片一個字都沒改；這層全部掛在 body.xmas 底下。
+   拿掉：刪掉 index.html 裡標「季節限定」的兩行，或過了 xmas.js 的結束日自動失效。
+   ───────────────────────────────────────────── */
+
+/* 1. 主視覺上的細雪（canvas 由 xmas.js 畫） */
+.xmas .hero canvas.snow{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+
+/* 2. LOGO 旁的冬青小枝 */
+.xmas .logo-wrap{position:relative;width:112px;margin:4px auto 0}
+.xmas .logo-wrap .logo{margin:0}
+.xmas .holly{position:absolute;right:-30px;bottom:-12px;width:64px;height:auto;transform:rotate(-8deg);
+  filter:drop-shadow(0 2px 3px rgba(66,20,7,.25));pointer-events:none}
+
+/* 2b. LOGO 戴聖誕帽（右上），帽沿貼著圓框 */
+.xmas .santa{position:absolute;left:58px;top:-26px;width:64px;height:auto;z-index:2;
+  transform-origin:32px 43px;transform:rotate(36deg);filter:drop-shadow(0 3px 4px rgba(66,20,7,.28));pointer-events:none}
+
+/* 2c. 左側雪地＋雪人：雪地底部對齊 LOGO 底部，不貼著 LOGO */
+.xmas .snowman{position:absolute;right:calc(100% + 16px);bottom:0;width:82px;height:auto;
+  filter:drop-shadow(0 2px 3px rgba(102,60,27,.12));pointer-events:none}
+
+/* 3. 手寫 Merry Christmas（Caveat；深酒紅，晨光底上的手寫英文） */
+.xmas .noel{font-family:"Caveat",cursive;font-weight:600;font-size:34px;line-height:1;color:#B42A22;
+  margin:16px 0 -4px;transform:rotate(-4deg);letter-spacing:.01em}
+.xmas .noel small{display:block;font-family:var(--latin);font-style:italic;font-weight:500;font-size:13px;
+  letter-spacing:.22em;color:var(--soft);margin-top:4px;transform:rotate(4deg)}
+.xmas .noel + h1{margin-top:14px}
+
+/* 4. 頁尾收一顆小星 */
+.xmas footer .sig::after{content:" ✦";font-style:normal;font-size:12px;color:#640000;vertical-align:2px}
+
+@media (prefers-reduced-motion:no-preference){
+  /* 手寫感：由左往右寫出來 */
+  .xmas .noel span{display:inline-block;clip-path:inset(0 100% 0 0);animation:write 1.8s cubic-bezier(.5,.1,.3,1) .7s forwards}
+  .xmas .noel small{opacity:0;animation:noelIn .8s ease-out 2.3s forwards}
+  .xmas .holly{animation:hollyIn .9s cubic-bezier(.2,.7,.2,1) .5s backwards}
+  .xmas .santa{animation:hatOn .9s cubic-bezier(.3,1.4,.5,1) .9s backwards}
+  .xmas .snowman{animation:snowIn 1s cubic-bezier(.2,.7,.2,1) .6s backwards}
+  @keyframes hatOn{from{opacity:0;transform:translate(10px,-14px) rotate(60deg)}}
+  @keyframes snowIn{from{opacity:0;transform:translateY(8px)}}
+  @keyframes write{to{clip-path:inset(-20% -12% -30% -4%)}}
+  @keyframes noelIn{to{opacity:1}}
+  @keyframes hollyIn{from{opacity:0;transform:rotate(-30deg) scale(.6)}}
+}
